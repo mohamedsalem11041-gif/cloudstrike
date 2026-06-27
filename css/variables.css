@@ -1,0 +1,113 @@
+/* ===========================
+   VARIABLES.CSS — CloudStrike
+   Design Tokens & Theme
+   =========================== */
+
+:root {
+
+  /* ── Core Palette ── */
+  --clr-void:        #03060f;   /* near-black background */
+  --clr-deep:        #060d1e;   /* dark-navy panel bg */
+  --clr-navy:        #0a1628;   /* card bg */
+  --clr-navy-mid:    #0d1f3c;   /* hover surfaces */
+  --clr-navy-light:  #112244;   /* border / divider */
+
+  --clr-blue-core:   #1565c0;   /* primary brand blue */
+  --clr-blue-bright: #1e88e5;   /* interactive / link */
+  --clr-blue-sky:    #42a5f5;   /* accent / highlight */
+  --clr-blue-glow:   #64b5f6;   /* glow effect */
+  --clr-blue-pale:   #90caf9;   /* subtle text tint */
+
+  --clr-cyan:        #00e5ff;   /* signature electric cyan */
+  --clr-cyan-dim:    #00b8d4;   /* secondary cyan */
+
+  /* ── Text ── */
+  --clr-text-primary:   #e8f0fe;
+  --clr-text-secondary: #90a4c8;
+  --clr-text-muted:     #546e8a;
+  --clr-text-inverse:   #03060f;
+
+  /* ── Gradients ── */
+  --grad-hero:    linear-gradient(135deg, #03060f 0%, #060d1e 50%, #0a1a38 100%);
+  --grad-blue:    linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+  --grad-cyan:    linear-gradient(135deg, #00e5ff 0%, #1e88e5 100%);
+  --grad-card:    linear-gradient(145deg, #0d1f3c 0%, #0a1628 100%);
+  --grad-shine:   linear-gradient(105deg, transparent 40%, rgba(100,181,246,0.08) 50%, transparent 60%);
+
+  /* ── Glows ── */
+  --glow-blue:    0 0 40px rgba(21, 101, 192, 0.4), 0 0 80px rgba(21, 101, 192, 0.15);
+  --glow-cyan:    0 0 30px rgba(0, 229, 255, 0.5), 0 0 60px rgba(0, 229, 255, 0.2);
+  --glow-card:    0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(100,181,246,0.08);
+
+  /* ── Typography ── */
+  --font-display: 'Exo 2', 'Rajdhani', sans-serif;
+  --font-body:    'Inter', 'DM Sans', sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  --fs-xs:   0.75rem;
+  --fs-sm:   0.875rem;
+  --fs-base: 1rem;
+  --fs-md:   1.125rem;
+  --fs-lg:   1.25rem;
+  --fs-xl:   1.5rem;
+  --fs-2xl:  2rem;
+  --fs-3xl:  2.75rem;
+  --fs-4xl:  3.75rem;
+  --fs-5xl:  5rem;
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semi:    600;
+  --fw-bold:    700;
+  --fw-black:   800;
+
+  --lh-tight:  1.15;
+  --lh-normal: 1.5;
+  --lh-loose:  1.75;
+
+  --ls-tight:  -0.03em;
+  --ls-normal:  0;
+  --ls-wide:    0.08em;
+  --ls-wider:   0.15em;
+
+  /* ── Spacing ── */
+  --sp-1:   0.25rem;
+  --sp-2:   0.5rem;
+  --sp-3:   0.75rem;
+  --sp-4:   1rem;
+  --sp-5:   1.25rem;
+  --sp-6:   1.5rem;
+  --sp-8:   2rem;
+  --sp-10:  2.5rem;
+  --sp-12:  3rem;
+  --sp-16:  4rem;
+  --sp-20:  5rem;
+  --sp-24:  6rem;
+  --sp-32:  8rem;
+
+  /* ── Border ── */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+  --radius-full: 9999px;
+
+  --border-subtle:  1px solid rgba(100,181,246,0.1);
+  --border-blue:    1px solid rgba(100,181,246,0.25);
+  --border-glow:    1px solid rgba(0,229,255,0.4);
+
+  /* ── Timing ── */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --dur-fast:   150ms;
+  --dur-normal: 300ms;
+  --dur-slow:   600ms;
+  --dur-xslow:  1000ms;
+
+  /* ── Layout ── */
+  --max-w-content: 1200px;
+  --max-w-wide:    1400px;
+  --nav-h:         72px;
+}

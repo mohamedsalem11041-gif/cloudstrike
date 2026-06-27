@@ -1,0 +1,59 @@
+<svg viewBox="0 0 480 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>CloudStrike — Cloud Intelligence Solutions</title>
+  <defs>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="wordgrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e8f0fe"/>
+      <stop offset="100%" stop-color="#90caf9"/>
+    </linearGradient>
+    <linearGradient id="cyangrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#42a5f5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Orbit ring -->
+  <circle cx="32" cy="32" r="28" fill="none" stroke="#1565c0" stroke-width="1" stroke-dasharray="3.5 3" opacity="0.5"/>
+  <!-- Inner disc -->
+  <circle cx="32" cy="32" r="21" fill="#060d1e" stroke="#1e88e5" stroke-width="1.2"/>
+
+  <!-- Cloud body -->
+  <ellipse cx="32" cy="37" rx="12" ry="6" fill="#0d47a1"/>
+  <circle  cx="23" cy="32" r="6"   fill="#0d47a1"/>
+  <circle  cx="32" cy="27" r="8"   fill="#1565c0"/>
+  <circle  cx="40" cy="30" r="5.5" fill="#0d47a1"/>
+
+  <!-- Lightning bolt -->
+  <polygon points="35,19 27,33 33,33 27,47 42,30 35,30"
+           fill="#00e5ff" filter="url(#glow)"/>
+
+  <!-- Orbit accent dots -->
+  <circle cx="32" cy="4"  r="2.5" fill="#00e5ff" filter="url(#glow)"/>
+  <circle cx="60" cy="32" r="2"   fill="#42a5f5" opacity="0.7"/>
+  <circle cx="4"  cy="32" r="2"   fill="#42a5f5" opacity="0.5"/>
+
+  <!-- Wordmark -->
+  <text x="74" y="38"
+        font-family="'Exo 2', Rajdhani, sans-serif"
+        font-weight="800"
+        font-size="30"
+        letter-spacing="-1px"
+        fill="url(#wordgrad)">Cloud</text>
+  <text x="202" y="38"
+        font-family="'Exo 2', Rajdhani, sans-serif"
+        font-weight="800"
+        font-size="30"
+        letter-spacing="-1px"
+        fill="url(#cyangrad)">Strike</text>
+
+  <!-- Micro tagline -->
+  <text x="75" y="52"
+        font-family="'Inter', sans-serif"
+        font-weight="500"
+        font-size="8.5"
+        letter-spacing="2.5px"
+        fill="#546e8a">CLOUD INTELLIGENCE</text>
+</svg>

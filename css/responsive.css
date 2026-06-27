@@ -1,0 +1,381 @@
+/* ===========================
+   RESPONSIVE.CSS — CloudStrike
+   Breakpoints & Mobile Styles
+   =========================== */
+
+/* ── Breakpoints ──
+   xl: 1280px
+   lg: 1024px
+   md:  768px
+   sm:  480px
+   xs:  360px
+   ─────────────── */
+
+/* ════════════════════════════
+   XL — 1280px
+   ════════════════════════════ */
+@media (max-width: 1280px) {
+  :root {
+    --fs-5xl: 4.25rem;
+    --fs-4xl: 3.25rem;
+  }
+
+  .tech-stack__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .footer__main {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .footer__main > .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ════════════════════════════
+   LG — 1024px
+   ════════════════════════════ */
+@media (max-width: 1024px) {
+  :root {
+    --fs-5xl: 3.5rem;
+    --fs-4xl: 2.75rem;
+    --fs-3xl: 2.25rem;
+  }
+
+  /* Navbar */
+  .navbar__links {
+    display: none;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+  }
+
+  /* Hero */
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: var(--sp-12);
+    text-align: center;
+  }
+
+  .hero__content {
+    align-items: center;
+  }
+
+  .hero__desc {
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  .hero__meta {
+    justify-content: center;
+  }
+
+  .hero__visual {
+    max-width: 480px;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  /* Services */
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Architecture */
+  .arch__inner {
+    grid-template-columns: 1fr;
+    gap: var(--sp-10);
+  }
+
+  /* Stats */
+  .stats__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* How It Works */
+  .how-it-works__panel-grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-8);
+  }
+
+  /* Testimonials */
+  .testimonials__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Pricing */
+  .pricing__grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .pricing__grid .pricing-card--featured {
+    order: -1;
+  }
+
+  /* Contact */
+  .contact__inner {
+    grid-template-columns: 1fr;
+    gap: var(--sp-12);
+  }
+
+  /* Tech stack */
+  .tech-stack__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Footer */
+  .footer__main {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-8);
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  /* CTA Banner */
+  .cta-banner__inner {
+    padding: var(--sp-12) var(--sp-8);
+  }
+}
+
+/* ════════════════════════════
+   MD — 768px
+   ════════════════════════════ */
+@media (max-width: 768px) {
+  :root {
+    --fs-5xl: 2.75rem;
+    --fs-4xl: 2.25rem;
+    --fs-3xl: 1.875rem;
+    --fs-2xl: 1.625rem;
+    --sp-32: 5rem;
+    --sp-24: 4rem;
+    --sp-20: 3.5rem;
+  }
+
+  .section {
+    padding-block: var(--sp-20);
+  }
+
+  /* Navbar */
+  .navbar__actions .btn {
+    display: none;
+  }
+
+  .navbar__actions .btn:last-child {
+    display: inline-flex;
+  }
+
+  /* Hero */
+  .hero__title {
+    font-size: clamp(2rem, 8vw, 2.75rem);
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .hero__meta {
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Services */
+  .services__grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  /* Stats */
+  .stats__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Tabs nav scroll */
+  .tabs__nav {
+    border-bottom: none;
+    gap: var(--sp-2);
+    padding-bottom: var(--sp-2);
+    border-bottom: 1px solid rgba(100,181,246,0.1);
+  }
+
+  .tabs__tab {
+    padding: var(--sp-3) var(--sp-4);
+    font-size: var(--fs-xs);
+  }
+
+  /* Tech stack */
+  .tech-stack__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Testimonials */
+  .testimonials__grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  /* Contact form grid */
+  .contact__form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Pricing */
+  .pricing__grid {
+    max-width: 100%;
+  }
+
+  /* CTA Banner */
+  .cta-banner__inner {
+    padding: var(--sp-10) var(--sp-6);
+  }
+
+  .cta-banner__title {
+    font-size: var(--fs-3xl);
+  }
+
+  .cta-banner__actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta-banner__actions .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  /* Footer */
+  .footer__main {
+    grid-template-columns: 1fr;
+    gap: var(--sp-8);
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-4);
+  }
+
+  .footer__legal {
+    gap: var(--sp-4);
+  }
+
+  /* Section title size */
+  .section-title {
+    font-size: var(--fs-3xl);
+  }
+
+  /* Grid 2 & 3 collapse */
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Toast */
+  .toast {
+    right: var(--sp-4);
+    left: var(--sp-4);
+    bottom: var(--sp-4);
+    min-width: unset;
+  }
+}
+
+/* ════════════════════════════
+   SM — 480px
+   ════════════════════════════ */
+@media (max-width: 480px) {
+  :root {
+    --fs-5xl: 2.25rem;
+    --fs-4xl: 2rem;
+  }
+
+  .container {
+    padding-inline: var(--sp-4);
+  }
+
+  .card {
+    padding: var(--sp-6);
+  }
+
+  /* Stats single column */
+  .stats__grid {
+    grid-template-columns: 1fr;
+    max-width: 280px;
+    margin-inline: auto;
+  }
+
+  .stat-card__value {
+    font-size: 3.5rem;
+  }
+
+  /* Tech single column */
+  .tech-stack__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-3);
+  }
+
+  /* Hero float badges hide on mobile */
+  .hero__float-badge {
+    display: none;
+  }
+
+  /* Pricing */
+  .pricing-card__amount {
+    font-size: var(--fs-3xl);
+  }
+
+  /* CTA Banner */
+  .cta-banner__inner {
+    padding: var(--sp-8) var(--sp-4);
+  }
+
+  /* Section title */
+  .section-title {
+    font-size: var(--fs-2xl);
+  }
+
+  /* Clients strip slightly smaller */
+  .clients__logo {
+    font-size: var(--fs-base);
+  }
+
+  /* Navbar brand text */
+  .navbar__logo-text {
+    font-size: var(--fs-lg);
+  }
+}
+
+/* ════════════════════════════
+   PRINT
+   ════════════════════════════ */
+@media print {
+  .navbar,
+  .hero::before,
+  .hero::after,
+  #particles-canvas,
+  .noise-overlay,
+  .scan-line,
+  .footer__social,
+  .cta-banner {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

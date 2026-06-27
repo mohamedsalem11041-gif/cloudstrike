@@ -1,0 +1,387 @@
+/* ===========================
+   ANIMATIONS.CSS — CloudStrike
+   Keyframes & Animation Classes
+   =========================== */
+
+/* ── Card shine layer (injected via JS tilt) ── */
+.card-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 0;
+}
+
+/* ════════════════════════════
+   KEYFRAMES
+   ════════════════════════════ */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Glow pulse */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0,229,255,0.2); }
+  50%       { box-shadow: 0 0 40px rgba(0,229,255,0.5), 0 0 80px rgba(0,229,255,0.15); }
+}
+
+/* Slow rotate */
+@keyframes slowRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Counter drift up */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Shimmer sweep */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* Border march (dashed animated border) */
+@keyframes borderMarch {
+  to { stroke-dashoffset: -20; }
+}
+
+/* Data flow dot */
+@keyframes dataFlow {
+  0%   { transform: translateX(0)   opacity: 1; }
+  100% { transform: translateX(80px); opacity: 0; }
+}
+
+/* Typing cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* Spin for loading */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Wave (for hero background nodes) */
+@keyframes wave {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%       { transform: translateY(-12px) scale(1.04); }
+}
+
+/* Orbit ring */
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(80px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(80px) rotate(-360deg); }
+}
+
+/* Ping (ripple from center) */
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Slide in from bottom (for toast / notifications) */
+@keyframes toastIn {
+  from { transform: translateY(100%) scale(0.9); opacity: 0; }
+  to   { transform: translateY(0) scale(1);   opacity: 1; }
+}
+
+@keyframes toastOut {
+  from { transform: translateY(0) scale(1);   opacity: 1; }
+  to   { transform: translateY(100%) scale(0.9); opacity: 0; }
+}
+
+/* Progress bar fill */
+@keyframes fillBar {
+  from { width: 0; }
+  to   { width: var(--target-width, 100%); }
+}
+
+/* ════════════════════════════
+   SCROLL REVEAL STATES
+   (JS adds .revealed class)
+   ════════════════════════════ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s var(--ease-out),
+              transform 0.7s var(--ease-out);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s var(--ease-out),
+              transform 0.7s var(--ease-out);
+}
+
+.reveal-left.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s var(--ease-out),
+              transform 0.7s var(--ease-out);
+}
+
+.reveal-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.6s var(--ease-out),
+              transform 0.6s var(--ease-spring);
+}
+
+.reveal-scale.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Stagger children — set --delay on each child */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s var(--ease-out),
+              transform 0.6s var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+}
+
+.stagger-children.revealed > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ════════════════════════════
+   UTILITY ANIMATION CLASSES
+   ════════════════════════════ */
+
+.animate-fadeIn      { animation: fadeIn      0.5s var(--ease-out) both; }
+.animate-fadeInUp    { animation: fadeInUp    0.6s var(--ease-out) both; }
+.animate-fadeInDown  { animation: fadeInDown  0.6s var(--ease-out) both; }
+.animate-fadeInLeft  { animation: fadeInLeft  0.6s var(--ease-out) both; }
+.animate-fadeInRight { animation: fadeInRight 0.6s var(--ease-out) both; }
+.animate-scaleIn     { animation: scaleIn     0.5s var(--ease-spring) both; }
+
+/* Delay helpers */
+.delay-100  { animation-delay:  100ms; }
+.delay-200  { animation-delay:  200ms; }
+.delay-300  { animation-delay:  300ms; }
+.delay-400  { animation-delay:  400ms; }
+.delay-500  { animation-delay:  500ms; }
+.delay-600  { animation-delay:  600ms; }
+.delay-800  { animation-delay:  800ms; }
+.delay-1000 { animation-delay: 1000ms; }
+
+/* Continuous animations */
+.glow-pulse  { animation: glowPulse 3s ease-in-out infinite; }
+.slow-rotate { animation: slowRotate 12s linear infinite; }
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--clr-text-secondary) 0%,
+    var(--clr-blue-sky) 40%,
+    var(--clr-cyan) 50%,
+    var(--clr-blue-sky) 60%,
+    var(--clr-text-secondary) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ════════════════════════════
+   HERO TYPING EFFECT
+   ════════════════════════════ */
+
+.typing-cursor::after {
+  content: '|';
+  color: var(--clr-cyan);
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+/* ════════════════════════════
+   CARD HOVER TILT
+   (applied via JS on mousemove)
+   ════════════════════════════ */
+
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+  will-change: transform;
+}
+
+/* ════════════════════════════
+   PROGRESS BARS
+   ════════════════════════════ */
+
+.progress-bar {
+  height: 4px;
+  background: rgba(100,181,246,0.1);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  background: var(--grad-cyan);
+  border-radius: var(--radius-full);
+  width: 0;
+  box-shadow: 0 0 10px rgba(0,229,255,0.4);
+  transition: width 1.2s var(--ease-out);
+}
+
+/* ════════════════════════════
+   PING DOT (status indicator)
+   ════════════════════════════ */
+
+.ping-dot {
+  position: relative;
+  display: inline-flex;
+  width: 10px;
+  height: 10px;
+}
+
+.ping-dot__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--clr-cyan);
+  opacity: 0.6;
+  animation: ping 1.5s cubic-bezier(0,0,0.2,1) infinite;
+}
+
+.ping-dot__dot {
+  position: relative;
+  border-radius: 50%;
+  background: var(--clr-cyan);
+  width: 10px;
+  height: 10px;
+}
+
+/* ════════════════════════════
+   GRID SCAN LINE
+   (background decoration)
+   ════════════════════════════ */
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,229,255,0.3), transparent);
+  animation: scanDown 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes scanDown {
+  0%   { top: 0;    opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* ════════════════════════════
+   TOAST NOTIFICATION
+   ════════════════════════════ */
+
+.toast {
+  position: fixed;
+  bottom: var(--sp-6);
+  right: var(--sp-6);
+  z-index: 999;
+  background: var(--clr-navy-mid);
+  border: var(--border-blue);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4) var(--sp-5);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--clr-text-primary);
+  box-shadow: var(--glow-card);
+  min-width: 280px;
+  animation: toastIn 0.4s var(--ease-spring) both;
+  backdrop-filter: blur(12px);
+}
+
+.toast.hide {
+  animation: toastOut 0.3s var(--ease-in-out) both;
+}
+
+.toast__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: rgba(0,229,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--clr-cyan);
+}
+
+.toast__title {
+  font-weight: var(--fw-semi);
+  margin-bottom: 2px;
+}
+
+.toast__body {
+  font-size: var(--fs-xs);
+  color: var(--clr-text-muted);
+}
