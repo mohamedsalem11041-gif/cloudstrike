@@ -84,7 +84,7 @@
 
 /* Data flow dot */
 @keyframes dataFlow {
-  0%   { transform: translateX(0)   opacity: 1; }
+  0%   { transform: translateX(0); opacity: 1; }
   100% { transform: translateX(80px); opacity: 0; }
 }
 
